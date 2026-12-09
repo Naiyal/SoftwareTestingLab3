@@ -1,0 +1,31 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.lab</groupId><artifactId>SoftwareTestingLab3</artifactId><version>1.0-SNAPSHOT</version>
+  <properties><maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><test.excluded.tags>date-diagnostic,empty-destination-diagnostic</test.excluded.tags></properties>
+  <dependencies>
+    <dependency><groupId>org.seleniumhq.selenium</groupId><artifactId>selenium-java</artifactId><version>4.31.0</version><scope>test</scope></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.11.4</version><scope>test</scope></dependency>
+  </dependencies>
+  <build><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version><configuration><excludedGroups>${test.excluded.tags}</excludedGroups></configuration></plugin>
+  </plugins></build>
+  <profiles>
+    <profile>
+      <id>date-diagnostic</id>
+      <properties><test.excluded.tags>none</test.excluded.tags></properties>
+      <build><plugins><plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
+        <configuration><groups>date-diagnostic</groups></configuration>
+      </plugin></plugins></build>
+    </profile>
+    <profile>
+      <id>empty-destination-diagnostic</id>
+      <properties><test.excluded.tags>none</test.excluded.tags></properties>
+      <build><plugins><plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
+        <configuration><groups>empty-destination-diagnostic</groups></configuration>
+      </plugin></plugins></build>
+    </profile>
+  </profiles>
+</project>

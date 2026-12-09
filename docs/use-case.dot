@@ -1,0 +1,18 @@
+digraph G {
+ graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", pad=.25, nodesep=.35, ranksep=.65];
+ node [fontname="DejaVu Sans", fontsize=12]; edge [color="#52677b", arrowhead=none];
+ actor [shape=plaintext,label="Гость\n(неавторизованный пользователь)"];
+ subgraph cluster_system {
+  label="Booking.com — поиск размещения"; fontname="DejaVu Sans"; color="#6485a4"; style=rounded;
+  uc1 [shape=ellipse,label="UC-01\nОткрыть форму поиска",style=filled,fillcolor="#edf4fb"];
+  uc2 [shape=ellipse,label="UC-02\nВыбрать направление",style=filled,fillcolor="#edf4fb"];
+  uc3 [shape=ellipse,label="UC-03\nУказать число гостей",style=filled,fillcolor="#edf4fb"];
+  uc4 [shape=ellipse,label="UC-04\nВыбрать даты",style=filled,fillcolor="#edf4fb"];
+  uc5 [shape=ellipse,label="UC-05\nПросмотреть каталог города",style=filled,fillcolor="#edf4fb"];
+  uc6 [shape=ellipse,label="UC-06\nОткрыть карточку объекта",style=filled,fillcolor="#edf4fb"];
+  uc7 [shape=ellipse,label="UC-07\nИзменить число комнат",style=filled,fillcolor="#edf4fb"];
+  uc8 [shape=ellipse,label="UC-08\nПроверить минимум комнат",style=filled,fillcolor="#edf4fb"];
+  {rank=same; uc1;uc2;uc3;uc4;uc5;uc6;uc7;uc8;}
+ }
+ actor -> {uc1 uc2 uc3 uc4 uc5 uc6 uc7 uc8};
+}
